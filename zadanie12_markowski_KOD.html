@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Kod zadania 12 — Markowski</title>
+<style>body{font-family:Arial,sans-serif;margin:24px;line-height:1.5} .close{margin-top:20px} .result{font-size:30px} button,input{padding:7px;margin:4px} .theory{max-width:1000px}</style></head><body><h1>Kod — zadanie 12</h1><textarea cols="90" rows="24">// Markowski, numer dziennika 15
+// Zadanie 12
+const D1_mark=parseInt(prompt(&quot;Data1=&quot;,&quot;30&quot;),10);
+const G1_mark=parseInt(prompt(&quot;Godzina1=&quot;,&quot;4&quot;),10);
+const D2_mark=parseInt(prompt(&quot;Data2=&quot;,&quot;28&quot;),10);
+const G2_mark=parseInt(prompt(&quot;Godzina2=&quot;,&quot;22&quot;),10);
+const sekund=((D1_mark-D2_mark)*24+(G1_mark-G2_mark))*60*60;
+document.write(&quot;Ilość sekund między datami i godzinami = &quot;+sekund+&quot; sekund&quot;);</textarea></body></html>

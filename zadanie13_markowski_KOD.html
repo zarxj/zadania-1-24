@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Kod zadania 13 — Markowski</title>
+<style>body{font-family:Arial,sans-serif;margin:24px;line-height:1.5} .close{margin-top:20px} .result{font-size:30px} button,input{padding:7px;margin:4px} .theory{max-width:1000px}</style></head><body><h1>Kod — zadanie 13</h1><textarea cols="90" rows="24">// Markowski, numer dziennika 15
+// Zadanie 13
+const m_mark=parseInt(prompt(&quot;Podaj m (liczba naturalna &gt; 0):&quot;,&quot;4&quot;),10);
+if(Number.isInteger(m_mark)&amp;&amp;m_mark&gt;0){
+ const a=m_mark+1, b=m_mark*(m_mark+1);
+ document.write(&quot;1/&quot;+m_mark+&quot; = 1/&quot;+a+&quot; + 1/&quot;+b);
+}else{document.write(&quot;Podaj liczbę naturalną większą od 0.&quot;);}</textarea></body></html>

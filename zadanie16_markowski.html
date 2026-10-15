@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Zadanie 16 — Markowski</title>
+<style>body{font-family:Arial,sans-serif;margin:24px;line-height:1.5} .close{margin-top:20px} .result{font-size:30px} button,input{padding:7px;margin:4px} .theory{max-width:1000px}</style></head><body><div style="color:navy;font-size:28px;overflow-wrap:anywhere"><script>// Markowski, numer dziennika 15
+// Zadanie 16
+const A_mark=parseInt(prompt("Podaj pierwszą liczbę A=","1"),10);
+const B_mark=parseInt(prompt("Podaj drugą liczbę B=","2"),10);
+const t1=A_mark**3, t2=3*(A_mark**2)*B_mark, t3=3*A_mark*(B_mark**2), t4=B_mark**3;
+document.write("Wczytane liczby: A="+A_mark+"; B="+B_mark+"<br>");
+document.write("("+A_mark+" + "+B_mark+")^3 = "+A_mark+"^3 + 3*("+A_mark+")^2*("+B_mark+") + 3*("+A_mark+")*("+B_mark+")^2 + "+B_mark+"^3 = "+t1+" + "+t2+" + "+t3+" + "+t4+" = "+(A_mark+B_mark)**3);</script></div></body></html>

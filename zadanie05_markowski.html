@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>Zadanie 5 — Markowski</title><script>
+function WinOpen_markowski_1(n){const files=["grafika1.html","grafika2.html","grafika3.html","grafika4.html"];const left=[20,420,20,420],top=[80,80,420,420];window.open(files[n-1],"grafika_mark_"+n,`width=360,height=300,left=${left[n-1]},top=${top[n-1]}`);}
+function okno_zamknij_markowski_1(){window.close();}
+</script></head><body><h2>Zadanie 5 — układ 3 (15 mod 4 = 3)</h2><p>Koniec układu: cztery okna otwierają się w różnych miejscach.</p>
+<button onclick="WinOpen_markowski_1(1)">Grafika 1</button><button onclick="WinOpen_markowski_1(2)">Grafika 2</button><button onclick="WinOpen_markowski_1(3)">Grafika 3</button><button onclick="WinOpen_markowski_1(4)">Grafika 4</button></body></html>

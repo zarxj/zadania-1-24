@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Kod zadania 16 — Markowski</title>
+<style>body{font-family:Arial,sans-serif;margin:24px;line-height:1.5} .close{margin-top:20px} .result{font-size:30px} button,input{padding:7px;margin:4px} .theory{max-width:1000px}</style></head><body><h1>Kod — zadanie 16</h1><textarea cols="90" rows="24">// Markowski, numer dziennika 15
+// Zadanie 16
+const A_mark=parseInt(prompt(&quot;Podaj pierwszą liczbę A=&quot;,&quot;1&quot;),10);
+const B_mark=parseInt(prompt(&quot;Podaj drugą liczbę B=&quot;,&quot;2&quot;),10);
+const t1=A_mark**3, t2=3*(A_mark**2)*B_mark, t3=3*A_mark*(B_mark**2), t4=B_mark**3;
+document.write(&quot;Wczytane liczby: A=&quot;+A_mark+&quot;; B=&quot;+B_mark+&quot;&lt;br&gt;&quot;);
+document.write(&quot;(&quot;+A_mark+&quot; + &quot;+B_mark+&quot;)^3 = &quot;+A_mark+&quot;^3 + 3*(&quot;+A_mark+&quot;)^2*(&quot;+B_mark+&quot;) + 3*(&quot;+A_mark+&quot;)*(&quot;+B_mark+&quot;)^2 + &quot;+B_mark+&quot;^3 = &quot;+t1+&quot; + &quot;+t2+&quot; + &quot;+t3+&quot; + &quot;+t4+&quot; = &quot;+(A_mark+B_mark)**3);</textarea></body></html>

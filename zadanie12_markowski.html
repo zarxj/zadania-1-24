@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Zadanie 12 — Markowski</title>
+<style>body{font-family:Arial,sans-serif;margin:24px;line-height:1.5} .close{margin-top:20px} .result{font-size:30px} button,input{padding:7px;margin:4px} .theory{max-width:1000px}</style></head><body><div style="color:green;font-size:45px"><script>// Markowski, numer dziennika 15
+// Zadanie 12
+const D1_mark=parseInt(prompt("Data1=","30"),10);
+const G1_mark=parseInt(prompt("Godzina1=","4"),10);
+const D2_mark=parseInt(prompt("Data2=","28"),10);
+const G2_mark=parseInt(prompt("Godzina2=","22"),10);
+const sekund=((D1_mark-D2_mark)*24+(G1_mark-G2_mark))*60*60;
+document.write("Ilość sekund między datami i godzinami = "+sekund+" sekund");</script></div><button onclick="window.close()">Zamknij okno</button></body></html>
