@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markowski – Zadanie 18</title>
+<style>
+body{font-family:Arial,sans-serif;margin:28px;background:#f4f6fa;color:#172033}
+main{max-width:900px;margin:auto;background:white;padding:24px;border-radius:12px;box-shadow:0 2px 12px #0001}
+h1{color:#173b70} input,button{padding:8px;margin:5px} .wynik{color:navy;font-size:22px;line-height:1.6}
+table{border-collapse:collapse}td,th{border:1px solid #999;padding:8px}
+</style></head><body><main><h1>Markowski – Zadanie 18</h1><p>Wczytaj a i b. Oblicz sumę, różnicę, iloczyn, kwadraty obu liczb i resztę z dzielenia a przez b.</p><button onclick="oblicz()">Wczytaj liczby i oblicz</button><div id="wynik" class="wynik"></div><script>
+function suma_mar(a,b){return a+b;}
+function odejmowanie_mar(a,b){return a-b;}
+function mnozenie_mar(a,b){return a*b;}
+function od_kwadratu_mar(a,b){return [a*a,b*b];}
+function reszta_z_dzielenia_a_przez_b_mar(a,b){return a%b;}
+function oblicz(){
+ const a=parseFloat(prompt("a=","8")), b=parseFloat(prompt("b=","3"));
+ if(!Number.isFinite(a)||!Number.isFinite(b)){alert("Podaj poprawne liczby.");return;}
+ const q=od_kwadratu_mar(a,b);
+ document.getElementById("wynik").innerHTML=`Suma = ${suma_mar(a,b)}<br>Różnica = ${odejmowanie_mar(a,b)}<br>
+ Iloczyn = ${mnozenie_mar(a,b)}<br>${a}² = ${q[0]}<br>${b}² = ${q[1]}<br>
+ Reszta z dzielenia ${a} przez ${b} = ${b===0?"nie można dzielić przez zero":reszta_z_dzielenia_a_przez_b_mar(a,b)}`;
+}
+</script></main></body></html>

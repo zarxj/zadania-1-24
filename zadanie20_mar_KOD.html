@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markowski – Zadanie 20 – KOD</title>
+<style>
+body{font-family:Arial,sans-serif;margin:28px;background:#f4f6fa;color:#172033}
+main{max-width:900px;margin:auto;background:white;padding:24px;border-radius:12px;box-shadow:0 2px 12px #0001}
+h1{color:#173b70} input,button{padding:8px;margin:5px} .wynik{color:navy;font-size:22px;line-height:1.6}
+table{border-collapse:collapse}td,th{border:1px solid #999;padding:8px}
+</style></head><body><main><h1>Markowski – Zadanie 20 – KOD</h1><h2>Kod źródłowy – zadanie 20</h2><textarea style="width:100%;height:75vh;font-family:monospace" readonly>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Markowski – Zadanie 20&lt;/title&gt;
+&lt;style&gt;
+body{font-family:Arial,sans-serif;margin:28px;background:#f4f6fa;color:#172033}
+main{max-width:900px;margin:auto;background:white;padding:24px;border-radius:12px;box-shadow:0 2px 12px #0001}
+h1{color:#173b70} input,button{padding:8px;margin:5px} .wynik{color:navy;font-size:22px;line-height:1.6}
+table{border-collapse:collapse}td,th{border:1px solid #999;padding:8px}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main&gt;&lt;h1&gt;Markowski – Zadanie 20&lt;/h1&gt;&lt;p&gt;Wprowadź współrzędne trzech punktów trójkąta.&lt;/p&gt;&lt;button onclick=&quot;oblicz()&quot;&gt;Wczytaj 6 współrzędnych&lt;/button&gt;&lt;div id=&quot;wynik&quot; class=&quot;wynik&quot;&gt;&lt;/div&gt;&lt;script&gt;
+function AB_mar(xa,ya,xb,yb){return Math.sqrt((xb-xa)**2+(yb-ya)**2);}
+function BC_mar(xb,yb,xc,yc){return Math.sqrt((xc-xb)**2+(yc-yb)**2);}
+function AC_mar(xa,ya,xc,yc){return Math.sqrt((xc-xa)**2+(yc-ya)**2);}
+function oblicz(){
+ const xa=parseFloat(prompt(&quot;xa=&quot;,&quot;0&quot;)), ya=parseFloat(prompt(&quot;ya=&quot;,&quot;0&quot;)),
+ xb=parseFloat(prompt(&quot;xb=&quot;,&quot;4&quot;)), yb=parseFloat(prompt(&quot;yb=&quot;,&quot;0&quot;)),
+ xc=parseFloat(prompt(&quot;xc=&quot;,&quot;0&quot;)), yc=parseFloat(prompt(&quot;yc=&quot;,&quot;3&quot;));
+ if([xa,ya,xb,yb,xc,yc].some(v=&gt;!Number.isFinite(v))){alert(&quot;Niepoprawne współrzędne.&quot;);return;}
+ const ab=AB_mar(xa,ya,xb,yb),bc=BC_mar(xb,yb,xc,yc),ac=AC_mar(xa,ya,xc,yc);
+ document.getElementById(&quot;wynik&quot;).innerHTML=`AB = ${ab.toFixed(2)}&lt;br&gt;BC = ${bc.toFixed(2)}&lt;br&gt;AC = ${ac.toFixed(2)}${(ab+bc&lt;=ac||ab+ac&lt;=bc||bc+ac&lt;=ab)?&quot;&lt;br&gt;Uwaga: punkty nie tworzą trójkąta.&quot;:&quot;&quot;}`;
+}
+&lt;/script&gt;&lt;/main&gt;&lt;/body&gt;&lt;/html&gt;</textarea></main></body></html>

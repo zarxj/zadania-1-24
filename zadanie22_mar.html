@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markowski – Zadanie 22</title>
+<style>
+body{font-family:Arial,sans-serif;margin:28px;background:#f4f6fa;color:#172033}
+main{max-width:900px;margin:auto;background:white;padding:24px;border-radius:12px;box-shadow:0 2px 12px #0001}
+h1{color:#173b70} input,button{padding:8px;margin:5px} .wynik{color:navy;font-size:22px;line-height:1.6}
+table{border-collapse:collapse}td,th{border:1px solid #999;padding:8px}
+</style></head><body><main><h1>Markowski – Zadanie 22</h1><h2>Pole i obwód prostokąta</h2><label>Bok a: <input id="a_dana_mar" type="number" step="any" value="4"></label><br><label>Bok b: <input id="b_dana_mar" type="number" step="any" value="6"></label><br><button onclick="oblicz()">Oblicz</button><div id="wynik" class="wynik"></div><script>
+function Pole_markowski(a_mar,b_mar){return a_mar*b_mar;}
+function obwod_markowski(a_mar,b_mar){return 2*a_mar+2*b_mar;}
+function oblicz(){
+ const a_mar=parseFloat(document.getElementById("a_dana_mar").value),b_mar=parseFloat(document.getElementById("b_dana_mar").value);
+ if(!(a_mar>0&&b_mar>0)){alert("Boki muszą być większe od zera.");return;}
+ document.getElementById("wynik").innerHTML=`Pole prostokąta = ${Pole_markowski(a_mar,b_mar).toFixed(2)}<br>Obwód prostokąta = ${obwod_markowski(a_mar,b_mar).toFixed(2)}`;
+}
+</script></main></body></html>

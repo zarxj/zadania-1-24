@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Markowski – Zadanie 24</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 28px 16px; font-family: Arial, sans-serif;
+      background: #f1f5f9; color: #172033;
+    }
+    main {
+      max-width: 760px; margin: 0 auto; padding: 28px;
+      background: #fff; border-radius: 14px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, .09);
+    }
+    h1 { margin-top: 0; color: #173b70; }
+    .opis { color: #526078; line-height: 1.6; }
+    button {
+      border: 0; border-radius: 8px; padding: 12px 18px;
+      background: #1d4ed8; color: white; font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { background: #1e40af; }
+    .wynik {
+      margin-top: 22px; padding: 18px; border-radius: 10px;
+      background: #f8fafc; border: 1px solid #dbe3ef;
+      line-height: 1.9; overflow-wrap: anywhere;
+    }
+    .wynik h2 { margin: 0 0 10px; color: #173b70; font-size: 20px; }
+    .wartosc { font-weight: bold; color: #102a56; }
+    .uwaga { margin-top: 18px; font-size: 13px; color: #64748b; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Markowski – Zadanie 24</h1>
+  <p class="opis">
+    <strong>Temat:</strong> Obliczenia z użyciem obiektu Math.<br>
+    Wprowadź dwie liczby x1 i x2. Liczba liter imienia została ustawiona na 7.
+  </p>
+
+  <button type="button" onclick="oblicz()">Wczytaj dane i oblicz</button>
+  <div id="wynik" class="wynik" aria-live="polite">
+    Wyniki obliczeń pojawią się tutaj.
+  </div>
+  <p class="uwaga">Wyniki y1, y2 i y3 są wyświetlane z dokładnością do dwóch miejsc po przecinku.</p>
+</main>
+
+<script>
+"use strict";
+
+function oblicz() {
+  const x1 = Number(prompt("Podaj wartość x1:", "30"));
+  if (!Number.isFinite(x1)) {
+    alert("Podaj poprawną liczbę x1.");
+    return;
+  }
+
+  const x2 = Number(prompt("Podaj wartość x2:", "2"));
+  if (!Number.isFinite(x2)) {
+    alert("Podaj poprawną liczbę x2.");
+    return;
+  }
+
+  
+  const liczbaLiterImienia = 7;
+
+  
+  const rad = (x1 * Math.PI) / 180;
+
+  
+  const y1 = 3 * Math.pow(x1, liczbaLiterImienia / (liczbaLiterImienia + 2));
+  const y2 = 2 * Math.cos(rad) + 3 * Math.sin(rad);
+  const y3 = Math.cbrt(
+    Math.pow(x1, 5) + 2 * Math.pow(x2, 4) * Math.abs(x1 - x2)
+  );
+
+  document.getElementById("wynik").innerHTML = `
+    <h2>Wczytane liczby</h2>
+    x1 = <span class="wartosc">${x1}</span>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    x2 = <span class="wartosc">${x2}</span>
+    <hr>
+    <strong>Wyniki obliczeń</strong><br>
+    Liczba liter imienia = ${liczbaLiterImienia}<br>
+    y1 = <span class="wartosc">${y1.toFixed(2)}</span><br>
+    y2 = <span class="wartosc">${y2.toFixed(2)}</span><br>
+    y3 = <span class="wartosc">${y3.toFixed(2)}</span>
+    <hr>
+    <strong>Wartość x1 w stopniach i radianach</strong><br>
+    x1 = ${x1}° [stopniach]<br>
+    x1 = ${rad.toFixed(2)} [radianach]
+  `;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markowski – Zadanie 19</title>
+<style>
+body{font-family:Arial,sans-serif;margin:28px;background:#f4f6fa;color:#172033}
+main{max-width:900px;margin:auto;background:white;padding:24px;border-radius:12px;box-shadow:0 2px 12px #0001}
+h1{color:#173b70} input,button{padding:8px;margin:5px} .wynik{color:navy;font-size:22px;line-height:1.6}
+table{border-collapse:collapse}td,th{border:1px solid #999;padding:8px}
+</style></head><body><main><h1>Markowski – Zadanie 19</h1><h2>Wszystko o KWADRACIE</h2><label>Długość boku: <input id="dlugosc" type="number" step="any" value="5"> cm</label><br><button onclick="pole_mar()">Oblicz pole</button><button onclick="obwod_mar()">Oblicz obwód</button><div id="nazwa" class="wynik"></div><script>
+function Pole_mar(){const a=parseFloat(document.getElementById("dlugosc").value);return a*a;}
+function obwod_mar(){const a=parseFloat(document.getElementById("dlugosc").value);document.getElementById("nazwa").textContent="Obwód kwadratu = "+(4*a).toFixed(2)+" cm";}
+function pole_mar(){const a=parseFloat(document.getElementById("dlugosc").value);document.getElementById("nazwa").textContent="Pole kwadratu = "+(a*a).toFixed(2)+" cm²";}
+</script></main></body></html>

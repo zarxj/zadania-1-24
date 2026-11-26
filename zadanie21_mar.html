@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markowski – Zadanie 21</title>
+<style>
+body{font-family:Arial,sans-serif;margin:28px;background:#f4f6fa;color:#172033}
+main{max-width:900px;margin:auto;background:white;padding:24px;border-radius:12px;box-shadow:0 2px 12px #0001}
+h1{color:#173b70} input,button{padding:8px;margin:5px} .wynik{color:navy;font-size:22px;line-height:1.6}
+table{border-collapse:collapse}td,th{border:1px solid #999;padding:8px}
+</style></head><body><main><h1>Markowski – Zadanie 21</h1><h2>Obliczanie objętości i pola powierzchni całkowitej walca</h2><form id="formularz" onsubmit="return false">Promień r: <input id="r" type="number" step="any" value="2"> cm<br>Wysokość h: <input id="h" type="number" step="any" value="5"> cm<br><button onclick="oblicz()">Oblicz</button></form><div id="wynik" class="wynik"></div><script>
+function V_mar(r,h){return Math.PI*r*r*h;}
+function Pc_mar(r,h){return 2*Math.PI*r*r+2*Math.PI*r*h;}
+function oblicz(){
+ const r=parseFloat(document.getElementById("r").value),h=parseFloat(document.getElementById("h").value);
+ if(!(r>0&&h>0)){alert("Promień i wysokość muszą być większe od zera.");return;}
+ document.getElementById("wynik").innerHTML=`V = ${V_mar(r,h).toFixed(2)} cm³<br>Pc = ${Pc_mar(r,h).toFixed(2)} cm²`;
+}
+</script></main></body></html>

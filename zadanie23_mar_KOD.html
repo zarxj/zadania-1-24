@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markowski – Zadanie 23 – KOD</title>
+<style>
+body{font-family:Arial,sans-serif;margin:28px;background:#f4f6fa;color:#172033}
+main{max-width:900px;margin:auto;background:white;padding:24px;border-radius:12px;box-shadow:0 2px 12px #0001}
+h1{color:#173b70} input,button{padding:8px;margin:5px} .wynik{color:navy;font-size:22px;line-height:1.6}
+table{border-collapse:collapse}td,th{border:1px solid #999;padding:8px}
+</style></head><body><main><h1>Markowski – Zadanie 23 – KOD</h1><h2>Kod źródłowy – zadanie 23</h2><textarea style="width:100%;height:75vh;font-family:monospace" readonly>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Markowski – Zadanie 23&lt;/title&gt;
+&lt;style&gt;
+body{font-family:Arial,sans-serif;margin:28px;background:#f4f6fa;color:#172033}
+main{max-width:900px;margin:auto;background:white;padding:24px;border-radius:12px;box-shadow:0 2px 12px #0001}
+h1{color:#173b70} input,button{padding:8px;margin:5px} .wynik{color:navy;font-size:22px;line-height:1.6}
+table{border-collapse:collapse}td,th{border:1px solid #999;padding:8px}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main&gt;&lt;h1&gt;Markowski – Zadanie 23&lt;/h1&gt;&lt;h2&gt;Drabina oparta o mur&lt;/h2&gt;&lt;label&gt;Wysokość D [m]: &lt;input id=&quot;d&quot; type=&quot;number&quot; step=&quot;any&quot; value=&quot;3&quot;&gt;&lt;/label&gt;&lt;br&gt;&lt;label&gt;Odległość X [m]: &lt;input id=&quot;x&quot; type=&quot;number&quot; step=&quot;any&quot; value=&quot;4&quot;&gt;&lt;/label&gt;&lt;br&gt;&lt;button onclick=&quot;oblicz()&quot;&gt;Oblicz&lt;/button&gt;&lt;div id=&quot;wynik&quot; class=&quot;wynik&quot;&gt;&lt;/div&gt;&lt;script&gt;
+function dlugosc_mar(d,x){return Math.sqrt(d*d+x*x);}
+function kat_mar(d,x){return Math.atan(d/x)*180/Math.PI;}
+function oblicz(){
+ const d=parseFloat(document.getElementById(&quot;d&quot;).value),x=parseFloat(document.getElementById(&quot;x&quot;).value);
+ if(!(d&gt;0&amp;&amp;x&gt;0)){alert(&quot;D i X muszą być większe od zera.&quot;);return;}
+ document.getElementById(&quot;wynik&quot;).innerHTML=`Długość drabiny = ${dlugosc_mar(d,x).toFixed(2)} m&lt;br&gt;Kąt nachylenia = ${kat_mar(d,x).toFixed(2)}°`;
+}
+&lt;/script&gt;&lt;/main&gt;&lt;/body&gt;&lt;/html&gt;</textarea></main></body></html>

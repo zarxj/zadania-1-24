@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Markowski – Zadanie 24 – KOD</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; background: #f1f5f9; color: #172033; }
+    main { max-width: 1000px; margin: auto; padding: 24px; background: white; border-radius: 12px; }
+    h1, h2 { color: #173b70; }
+    pre { padding: 18px; overflow-x: auto; background: #f8fafc; border: 1px solid #dbe3ef; border-radius: 8px; line-height: 1.5; }
+    code { font-family: Consolas, monospace; font-size: 14px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Markowski – Zadanie 24 – KOD</h1>
+  <h2>Kod źródłowy zadania 24</h2>
+  <p>Liczba liter imienia jest ustawiona na 7. Kod realizuje obliczenia zgodnie z instrukcją.</p>
+  <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Markowski – Zadanie 24&lt;/title&gt;
+  &lt;style&gt;
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 28px 16px; font-family: Arial, sans-serif;
+      background: #f1f5f9; color: #172033;
+    }
+    main {
+      max-width: 760px; margin: 0 auto; padding: 28px;
+      background: #fff; border-radius: 14px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, .09);
+    }
+    h1 { margin-top: 0; color: #173b70; }
+    .opis { color: #526078; line-height: 1.6; }
+    button {
+      border: 0; border-radius: 8px; padding: 12px 18px;
+      background: #1d4ed8; color: white; font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { background: #1e40af; }
+    .wynik {
+      margin-top: 22px; padding: 18px; border-radius: 10px;
+      background: #f8fafc; border: 1px solid #dbe3ef;
+      line-height: 1.9; overflow-wrap: anywhere;
+    }
+    .wynik h2 { margin: 0 0 10px; color: #173b70; font-size: 20px; }
+    .wartosc { font-weight: bold; color: #102a56; }
+    .uwaga { margin-top: 18px; font-size: 13px; color: #64748b; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+  &lt;h1&gt;Markowski – Zadanie 24&lt;/h1&gt;
+  &lt;p class=&quot;opis&quot;&gt;
+    &lt;strong&gt;Temat:&lt;/strong&gt; Obliczenia z użyciem obiektu Math.&lt;br&gt;
+    Wprowadź dwie liczby x1 i x2. Liczba liter imienia została ustawiona na 7.
+  &lt;/p&gt;
+
+  &lt;button type=&quot;button&quot; onclick=&quot;oblicz()&quot;&gt;Wczytaj dane i oblicz&lt;/button&gt;
+  &lt;div id=&quot;wynik&quot; class=&quot;wynik&quot; aria-live=&quot;polite&quot;&gt;
+    Wyniki obliczeń pojawią się tutaj.
+  &lt;/div&gt;
+  &lt;p class=&quot;uwaga&quot;&gt;Wyniki y1, y2 i y3 są wyświetlane z dokładnością do dwóch miejsc po przecinku.&lt;/p&gt;
+&lt;/main&gt;
+
+&lt;script&gt;
+&quot;use strict&quot;;
+
+function oblicz() {
+  const x1 = Number(prompt(&quot;Podaj wartość x1:&quot;, &quot;30&quot;));
+  if (!Number.isFinite(x1)) {
+    alert(&quot;Podaj poprawną liczbę x1.&quot;);
+    return;
+  }
+
+  const x2 = Number(prompt(&quot;Podaj wartość x2:&quot;, &quot;2&quot;));
+  if (!Number.isFinite(x2)) {
+    alert(&quot;Podaj poprawną liczbę x2.&quot;);
+    return;
+  }
+
+  
+  const liczbaLiterImienia = 7;
+
+ 
+  const rad = (x1 * Math.PI) / 180;
+
+  
+  const y1 = 3 * Math.pow(x1, liczbaLiterImienia / (liczbaLiterImienia + 2));
+  const y2 = 2 * Math.cos(rad) + 3 * Math.sin(rad);
+  const y3 = Math.cbrt(
+    Math.pow(x1, 5) + 2 * Math.pow(x2, 4) * Math.abs(x1 - x2)
+  );
+
+  document.getElementById(&quot;wynik&quot;).innerHTML = `
+    &lt;h2&gt;Wczytane liczby&lt;/h2&gt;
+    x1 = &lt;span class=&quot;wartosc&quot;&gt;${x1}&lt;/span&gt;
+    &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;
+    x2 = &lt;span class=&quot;wartosc&quot;&gt;${x2}&lt;/span&gt;
+    &lt;hr&gt;
+    &lt;strong&gt;Wyniki obliczeń&lt;/strong&gt;&lt;br&gt;
+    Liczba liter imienia = ${liczbaLiterImienia}&lt;br&gt;
+    y1 = &lt;span class=&quot;wartosc&quot;&gt;${y1.toFixed(2)}&lt;/span&gt;&lt;br&gt;
+    y2 = &lt;span class=&quot;wartosc&quot;&gt;${y2.toFixed(2)}&lt;/span&gt;&lt;br&gt;
+    y3 = &lt;span class=&quot;wartosc&quot;&gt;${y3.toFixed(2)}&lt;/span&gt;
+    &lt;hr&gt;
+    &lt;strong&gt;Wartość x1 w stopniach i radianach&lt;/strong&gt;&lt;br&gt;
+    x1 = ${x1}° [stopniach]&lt;br&gt;
+    x1 = ${rad.toFixed(2)} [radianach]
+  `;
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+</main>
+</body>
+</html>
